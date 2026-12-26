@@ -65,4 +65,3 @@ Each Pod contains a container and a mounted volume.
 
 This is a conceptual Kubernetes architecture.
 
-AI assistance was used to prepare the diagram.
