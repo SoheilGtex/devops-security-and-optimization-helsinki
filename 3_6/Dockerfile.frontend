@@ -1,0 +1,25 @@
+FROM ubuntu:24.04
+
+WORKDIR /myapp
+
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+COPY code/example-frontend/ ./
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends curl ca-certificates && \
+    curl -fsSL https://deb.nodesource.com/setup_16.x | bash - && \
+    apt-get install -y --no-install-recommends nodejs && \
+    npm ci && \
+    npm run build && \
+    npm install -g serve@14.2.4 && \
+    useradd -m appuser && \
+    rm -rf src public node_modules && \
+    npm cache clean --force && \
+    rm -rf /var/lib/apt/lists/*
+
+USER appuser
+
+EXPOSE 5001
+
+CMD ["serve", "-s", "-l", "5001", "build"]
